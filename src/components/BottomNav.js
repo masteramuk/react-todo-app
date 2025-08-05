@@ -1,8 +1,12 @@
+
 import React from 'react';
 import { BottomNavigation, BottomNavigationAction } from '@mui/material';
 import { Home, CheckCircle, PlaylistAddCheck, Settings } from '@mui/icons-material';
 
+// BottomNav component: persistent bottom navigation bar for page switching
+// Uses Material UI BottomNavigation and icons
 const BottomNav = ({ current, onChange }) => {
+  // Menu items for navigation
   const menu = [
     { key: 'home', label: 'Home', icon: <Home /> },
     { key: 'task', label: 'Task', icon: <CheckCircle /> },
@@ -19,6 +23,7 @@ const BottomNav = ({ current, onChange }) => {
       showLabels
       className="fixed-bottom bg-white border-top shadow-lg"
     >
+      {/* Render each navigation action */}
       {menu.map((item) => (
         <BottomNavigationAction key={item.key} label={item.label} value={item.key} icon={item.icon} />
       ))}

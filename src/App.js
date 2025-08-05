@@ -1,13 +1,17 @@
-import React, { useState } from 'react';
-// Verify these paths. They assume App.js is directly in 'src',
-// 'pages' is directly in 'src', and 'components' is directly in 'src'.
-import Home from './pages/Home';
-import TaskPage from './pages/TaskPage';
-import SubTaskPage from './pages/SubTaskPage';
-import BottomNav from './components/BottomNav';
 
+import React, { useState } from 'react';
+// Main entry point for the Super Todo App
+// Imports all main page components and the bottom navigation
+import Home from './pages/Home'; // Dashboard page
+import TaskPage from './pages/TaskPage'; // Main tasks page
+import SubTaskPage from './pages/SubTaskPage'; // Sub-tasks page
+import BottomNav from './components/BottomNav'; // Bottom navigation bar
+
+
+// App component manages the current page and renders the main layout
 function App() {
-  const [page, setPage] = useState('home'); // State to manage the active page
+  // State to track which page is active (home, task, subtask, etc)
+  const [page, setPage] = useState('home');
 
   return (
     <div className="container-fluid vh-100 d-flex flex-column p-0 bg-light font-sans">
